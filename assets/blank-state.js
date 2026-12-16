@@ -20,12 +20,21 @@
           if (dismissed || !minStrikeDone || !pageLoaded) return;
           dismissed = true;
           document.body.classList.add('kaz-preload-done');
+          document.body.classList.add('kaz-preload-flying');
+          var siteHeader = document.querySelector('.site-header');
           if (preLogo && headerLogo) {
             var pr = preLogo.getBoundingClientRect();
             var hr = headerLogo.getBoundingClientRect();
+            var headerOffsetY = 0;
+            if (siteHeader) {
+              var tr = window.getComputedStyle(siteHeader).transform;
+              if (tr && tr !== 'none') {
+                try { headerOffsetY = new window.DOMMatrixReadOnly(tr).m42; } catch (e) {}
+              }
+            }
             if (pr.width > 0 && hr.width > 0) {
               var dx = (hr.left + hr.width / 2) - (pr.left + pr.width / 2);
-              var dy = (hr.top + hr.height / 2) - (pr.top + pr.height / 2);
+              var dy = ((hr.top - headerOffsetY) + hr.height / 2) - (pr.top + pr.height / 2);
               var scale = hr.width / pr.width;
               preLogo.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
             }
@@ -35,8 +44,10 @@
             document.body.classList.remove('kaz-preload-pending');
           });
           window.setTimeout(function () {
+            document.body.classList.remove('kaz-preload-flying');
+            document.body.classList.add('kaz-preload-landed');
             if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
-          }, 920);
+          }, 900);
         };
 
         window.setTimeout(function () {

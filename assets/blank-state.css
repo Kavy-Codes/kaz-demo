@@ -1250,22 +1250,39 @@ body.kaz-preload-done .site-header .kaz-slash-clip-rect{
 
 /* ---------- KAZ full-screen intro preloader ---------- */
 body.kaz-preload-pending{overflow:hidden}
-body.kaz-preload-pending .site-header,
+body.kaz-preload-pending .site-header{
+  opacity:0;
+  transform:translateY(-28px);
+}
 body.kaz-preload-pending #MainContent{
   opacity:0;
-  transform:translateY(8px);
+  transform:translateY(10px);
+}
+body.kaz-preload-pending .site-header .wordmark svg,
+body.kaz-preload-flying .site-header .wordmark svg{
+  opacity:0;
+}
+body.kaz-preload-landed .site-header .wordmark svg{
+  opacity:1;
 }
 .site-header,#MainContent{
-  transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);
+  transition:opacity .88s cubic-bezier(.22,1,.36,1),transform .88s cubic-bezier(.22,1,.36,1);
 }
 .kaz-preloader{
   position:fixed;inset:0;z-index:9999;
   display:flex;flex-direction:column;align-items:center;justify-content:space-between;
   padding:clamp(28px,6vh,56px) 24px;
-  background:var(--cream);color:var(--ink);
-  transition:opacity .75s cubic-bezier(.22,1,.36,1);
+  color:var(--ink);
   pointer-events:all;
 }
+.kaz-preloader-bg{
+  position:absolute;inset:0;z-index:0;
+  background:var(--cream);
+  transition:opacity .78s cubic-bezier(.22,1,.36,1);
+}
+.kaz-preloader-top,
+.kaz-preloader-stage,
+.kaz-preloader-hud{position:relative;z-index:1}
 .kaz-preloader-top,
 .kaz-preloader-hud{
   font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
@@ -1290,8 +1307,10 @@ body.kaz-preload-pending #MainContent{
 @keyframes kazFadeUp{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 @keyframes kazBarFill{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 .kaz-preloader.is-flying{
-  opacity:0;
   pointer-events:none;
+}
+.kaz-preloader.is-flying .kaz-preloader-bg{
+  opacity:0;
 }
 .kaz-preloader.is-flying .kaz-preloader-top,
 .kaz-preloader.is-flying .kaz-preloader-hud{
@@ -1301,8 +1320,8 @@ body.kaz-preload-pending #MainContent{
 .kaz-preloader-logo{
   width:min(360px,68vw);height:auto;display:block;
   transform-origin:center center;
-  will-change:transform,opacity;
-  transition:transform .88s cubic-bezier(.22,1,.36,1),opacity .55s ease;
+  will-change:transform;
+  transition:transform .88s cubic-bezier(.22,1,.36,1);
 }
 .kaz-preloader-logo .kaz-cut-clip-rect{
   animation:kazClipReveal 1.05s cubic-bezier(.22,1,.36,1) .38s forwards;
