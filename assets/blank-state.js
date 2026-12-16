@@ -21,7 +21,16 @@
           dismissed = true;
           document.body.classList.add('kaz-preload-done');
           document.body.classList.add('kaz-preload-flying');
-          // 1. Fade out top label & HUD first (0.18s) before revealing header so zero overlap occurs
+          // 1. Clear forwards-fill animations and fade out top label & HUD cleanly (0.18s)
+          var preTop = preloader.querySelector('.kaz-preloader-top');
+          var preHud = preloader.querySelector('.kaz-preloader-hud');
+          [preTop, preHud].forEach(function (el) {
+            if (!el) return;
+            el.style.animation = 'none';
+            void el.offsetWidth;
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(-8px)';
+          });
           preloader.classList.add('is-flying');
           if (preLogo && headerLogo) {
             var pr = preLogo.getBoundingClientRect();
