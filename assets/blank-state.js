@@ -1,6 +1,29 @@
 (function () {
   'use strict';
   document.addEventListener('DOMContentLoaded', function () {
+    /* 0a. Dark / Light theme toggle (persisted + meta theme-color sync) */
+    var rootEl = document.documentElement;
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    var themeToggles = Array.prototype.slice.call(document.querySelectorAll('[data-theme-toggle]'));
+    var syncThemeUI = function (mode) {
+      rootEl.setAttribute('data-theme', mode);
+      if (metaTheme) metaTheme.setAttribute('content', mode === 'light' ? '#f5f0e6' : '#0e0e10');
+      themeToggles.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', mode === 'light' ? 'true' : 'false');
+        btn.setAttribute('aria-label', mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+      });
+    };
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('kaz-theme'); } catch (e) {}
+    syncThemeUI(savedTheme === 'light' ? 'light' : 'dark');
+    themeToggles.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = rootEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('kaz-theme', next); } catch (e) {}
+        syncThemeUI(next);
+      });
+    });
+
     /* 0. Lenis smooth scroll + subtle hero parallax */
     var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!prefersReduced && typeof window.Lenis === 'function') {
