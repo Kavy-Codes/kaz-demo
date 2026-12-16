@@ -7,7 +7,7 @@
     var themeToggles = Array.prototype.slice.call(document.querySelectorAll('[data-theme-toggle]'));
     var syncThemeUI = function (mode) {
       rootEl.setAttribute('data-theme', mode);
-      if (metaTheme) metaTheme.setAttribute('content', mode === 'light' ? '#f5f0e6' : '#0e0e10');
+      if (metaTheme) metaTheme.setAttribute('content', mode === 'light' ? '#f5f5f7' : '#0e0e10');
       themeToggles.forEach(function (btn) {
         btn.setAttribute('aria-pressed', mode === 'light' ? 'true' : 'false');
         btn.setAttribute('aria-label', mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
