@@ -130,7 +130,7 @@ button,input,select{font:inherit;color:inherit}
 
 /* ---------- Announcement + sticky header ---------- */
 .announcement{
-  background:#080808;color:var(--ink);border-bottom:1px solid var(--border);text-align:center;
+  background:#08080a;color:#ede5d5;border-bottom:1px solid var(--border);text-align:center;
   padding:8px 12px;font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
 }
 .shopify-section-group-header-group{position:sticky;top:0;z-index:var(--z-header)}
@@ -584,7 +584,7 @@ dialog.bs-dialog::backdrop{
 @keyframes bs-hero-ring{from{stroke-dashoffset:53.41}to{stroke-dashoffset:0}}
 
 /* ---------- Editorial sections ---------- */
-.ticker{background:#080808;color:var(--ink);border-block:1px solid var(--border);overflow:hidden;padding:12px 0}
+.ticker{background:#08080a;color:#ede5d5;border-block:1px solid var(--border);overflow:hidden;padding:12px 0}
 .ticker-track{display:flex;gap:46px;width:max-content;white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){
   .ticker-track{animation:bs-ticker 30s linear infinite}
