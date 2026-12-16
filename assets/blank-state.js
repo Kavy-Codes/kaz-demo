@@ -44,8 +44,10 @@
               });
             }
           }
-          // 2. Once top label & HUD are gone (220ms), fade out backdrop & reveal header/site cleanly
+          // 2. Once top label & HUD are gone (220ms), lock hidden, fade out backdrop & reveal header/site cleanly
           window.setTimeout(function () {
+            if (preTop) preTop.style.visibility = 'hidden';
+            if (preHud) preHud.style.visibility = 'hidden';
             preloader.classList.add('is-bg-fading');
             document.body.classList.remove('kaz-preload-pending');
           }, 220);
