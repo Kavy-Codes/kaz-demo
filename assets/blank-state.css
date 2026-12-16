@@ -656,6 +656,7 @@ dialog.bs-dialog::backdrop{
 }
 .bs-dialog-grid .size-diagram-media{margin:0;max-width:none}
 .size-diagram-media img{width:100%;height:auto;display:block}
+.size-vector-svg{width:100%;max-width:240px;height:auto;display:block;margin-inline:auto;color:var(--ink)}
 .size-diagram{
   position:relative;width:180px;height:220px;border:1px solid var(--border);
   background:var(--paper);margin:24px 0;
