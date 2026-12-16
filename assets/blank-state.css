@@ -716,7 +716,8 @@ dialog.bs-dialog::backdrop{
   .icon-button{display:inline-flex}
   .wordmark{font-size:21px;gap:6px}
   .wordmark img,.wordmark .kaz-logo-svg{height:18px;max-width:118px}
-  .header-actions{gap:12px}
+  .header-actions{gap:10px}
+  .header-actions .theme-toggle-btn,.header-actions .header-account-link{display:none}
   .header-link{font-size:9px}
   .mobile-menu{
     display:flex;position:absolute;top:100%;left:0;right:0;
@@ -736,8 +737,8 @@ dialog.bs-dialog::backdrop{
   .announcement{font-size:8px;letter-spacing:.16em;padding:7px 10px}
   .ticker{padding:9px 0}
   .ticker-track span{font-size:8px;letter-spacing:.18em}
-  .hero-slider{height:auto;aspect-ratio:16/9;max-height:none}
-  .hero-slide-img{object-fit:contain;background:var(--cream)}
+  .hero-slider{height:auto;aspect-ratio:16/9;max-height:none;background:#0e0e10}
+  .hero-slide-img{object-fit:contain;background:#0e0e10}
   .hero-arrow{display:none}
   .hero-slider-controls{bottom:10px;padding:0;gap:6px}
   .section{padding-block:44px}
@@ -1192,13 +1193,19 @@ body,.site-header,.announcement,.home-drop-sheet,.product-card,.statement,.ticke
 [data-theme="light"] .logo-light-only{display:block!important}
 .theme-toggle-btn{
   width:34px;height:34px;padding:0!important;display:inline-grid;place-items:center;
-  border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--paper);
+  border:1px solid transparent;border-radius:var(--radius-pill);background:transparent;
   color:var(--ink);cursor:pointer;flex:none;
   transition:border-color .2s var(--ease),background .2s var(--ease),transform .2s var(--ease);
 }
 .theme-toggle-btn:after{display:none!important}
-.theme-toggle-btn:hover{border-color:var(--ink);transform:scale(1.06)}
+.theme-toggle-btn:hover{background:var(--surface);border-color:var(--border);transform:scale(1.06)}
 .theme-toggle-btn:active{transform:scale(.94)}
+.bs-drawer-theme-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 12px;
+  border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--paper);
+  color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;min-height:36px;
+}
 .theme-icon-moon{display:none}
 [data-theme="light"] .theme-icon-sun{display:none}
 [data-theme="light"] .theme-icon-moon{display:block}
