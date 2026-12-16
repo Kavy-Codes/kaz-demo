@@ -1,6 +1,58 @@
 (function () {
   'use strict';
   document.addEventListener('DOMContentLoaded', function () {
+    /* 00. KAZ intro preloader: plays A-slash strike in center, then flies logo into header */
+    var preloader = document.getElementById('kaz-preloader');
+    if (preloader) {
+      var prefersReducedPre = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedPre) {
+        preloader.remove();
+      } else {
+        var preLogo = preloader.querySelector('.kaz-preloader-logo');
+        var headerLogo = document.querySelector('.site-header .wordmark svg');
+        var minStrikeDone = false;
+        var pageLoaded = document.readyState === 'complete';
+        var dismissed = false;
+
+        var launchToHeader = function () {
+          if (dismissed || !minStrikeDone || !pageLoaded) return;
+          dismissed = true;
+          if (preLogo && headerLogo) {
+            var pr = preLogo.getBoundingClientRect();
+            var hr = headerLogo.getBoundingClientRect();
+            if (pr.width > 0 && hr.width > 0) {
+              var dx = (hr.left + hr.width / 2) - (pr.left + pr.width / 2);
+              var dy = (hr.top + hr.height / 2) - (pr.top + pr.height / 2);
+              var scale = hr.width / pr.width;
+              preLogo.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
+            }
+          }
+          window.requestAnimationFrame(function () {
+            preloader.classList.add('is-flying');
+          });
+          window.setTimeout(function () {
+            if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
+          }, 720);
+        };
+
+        window.setTimeout(function () {
+          minStrikeDone = true;
+          launchToHeader();
+        }, 1050);
+
+        if (!pageLoaded) {
+          window.addEventListener('load', function () {
+            pageLoaded = true;
+            launchToHeader();
+          }, { once: true });
+          window.setTimeout(function () {
+            pageLoaded = true;
+            launchToHeader();
+          }, 1900);
+        }
+      }
+    }
+
     /* 0a. Dark / Light theme toggle (persisted + meta theme-color sync) */
     var rootEl = document.documentElement;
     var metaTheme = document.querySelector('meta[name="theme-color"]');

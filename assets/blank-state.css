@@ -1255,4 +1255,30 @@ body,.site-header,.announcement,.home-drop-sheet,.product-card,.statement,.ticke
 }
 @media(prefers-reduced-motion:reduce){
   .kaz-a-cut,.kaz-a-slash{animation:none!important;transform:none!important;opacity:1!important}
+  .kaz-preloader{display:none!important}
+}
+
+/* ---------- KAZ full-screen intro preloader ---------- */
+.kaz-preloader{
+  position:fixed;inset:0;z-index:9999;
+  display:grid;place-items:center;
+  background:var(--cream);color:var(--ink);
+  transition:opacity .58s cubic-bezier(.22,1,.36,1);
+  pointer-events:all;
+}
+.kaz-preloader.is-flying{
+  opacity:0;
+  pointer-events:none;
+}
+.kaz-preloader-logo{
+  width:min(340px,64vw);height:auto;display:block;
+  transform-origin:center center;
+  will-change:transform,opacity;
+  transition:transform .68s cubic-bezier(.16,1,.3,1),opacity .45s ease;
+}
+.kaz-preloader-logo .kaz-a-cut{
+  animation:kazACutStrike .68s cubic-bezier(.16,1,.3,1) .22s forwards;
+}
+.kaz-preloader-logo .kaz-a-slash{
+  animation:kazArrowStrike .72s cubic-bezier(.16,1,.3,1) .22s forwards;
 }
