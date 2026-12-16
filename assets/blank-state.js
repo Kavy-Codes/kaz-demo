@@ -6,6 +6,8 @@
     if (preloader) {
       var prefersReducedPre = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (prefersReducedPre) {
+        document.body.classList.remove('kaz-preload-pending');
+        document.body.classList.add('kaz-preload-done');
         preloader.remove();
       } else {
         var preLogo = preloader.querySelector('.kaz-preloader-logo');
@@ -17,6 +19,7 @@
         var launchToHeader = function () {
           if (dismissed || !minStrikeDone || !pageLoaded) return;
           dismissed = true;
+          document.body.classList.add('kaz-preload-done');
           if (preLogo && headerLogo) {
             var pr = preLogo.getBoundingClientRect();
             var hr = headerLogo.getBoundingClientRect();
@@ -29,16 +32,17 @@
           }
           window.requestAnimationFrame(function () {
             preloader.classList.add('is-flying');
+            document.body.classList.remove('kaz-preload-pending');
           });
           window.setTimeout(function () {
             if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
-          }, 720);
+          }, 920);
         };
 
         window.setTimeout(function () {
           minStrikeDone = true;
           launchToHeader();
-        }, 1050);
+        }, 1620);
 
         if (!pageLoaded) {
           window.addEventListener('load', function () {
@@ -48,7 +52,7 @@
           window.setTimeout(function () {
             pageLoaded = true;
             launchToHeader();
-          }, 1900);
+          }, 2600);
         }
       }
     }
