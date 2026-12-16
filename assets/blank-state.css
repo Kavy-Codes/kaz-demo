@@ -1327,14 +1327,14 @@ body.kaz-preload-landed .site-header .wordmark svg{
   animation:kazBarFill 1.55s cubic-bezier(.22,1,.36,1) .15s forwards;
 }
 @keyframes kazFadeUp{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes kazPreOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
 @keyframes kazBarFill{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 .kaz-preloader.is-flying{
   pointer-events:none;
 }
 .kaz-preloader.is-flying .kaz-preloader-top,
 .kaz-preloader.is-flying .kaz-preloader-hud{
-  opacity:0;
-  transform:translateY(-8px);
+  animation:kazPreOut .18s cubic-bezier(.22,1,.36,1) forwards;
 }
 .kaz-preloader.is-bg-fading .kaz-preloader-bg{
   opacity:0;

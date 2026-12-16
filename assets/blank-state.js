@@ -35,11 +35,11 @@
               });
             }
           }
-          // 2. Once top label & HUD are gone (180ms), fade out backdrop & reveal header/site cleanly
+          // 2. Once top label & HUD are gone (220ms), fade out backdrop & reveal header/site cleanly
           window.setTimeout(function () {
             preloader.classList.add('is-bg-fading');
             document.body.classList.remove('kaz-preload-pending');
-          }, 180);
+          }, 220);
           // 3. Hand off seamlessly to exact header logo on arrival
           window.setTimeout(function () {
             document.body.classList.remove('kaz-preload-flying');
