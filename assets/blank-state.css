@@ -115,8 +115,8 @@ button,input,select{font:inherit;color:inherit}
   font-size:26px;line-height:1;letter-spacing:-.02em;text-transform:uppercase;
   white-space:nowrap;
 }
-.wordmark img{width:auto;height:22px;max-width:145px;flex:none;object-fit:contain;transition:transform .35s var(--ease)}
-.wordmark:hover img{transform:rotate(-6deg) scale(1.06)}
+.wordmark img,.wordmark .kaz-logo-svg{width:auto;height:22px;max-width:145px;flex:none;object-fit:contain;color:var(--ink);transition:transform .35s var(--ease),color .35s var(--ease)}
+.wordmark:hover img,.wordmark:hover .kaz-logo-svg{transform:scale(1.03)}
 .wordmark-star{color:var(--red);font-size:.55em;line-height:1;transform:translateY(-.35em)}
 .eyebrow{
   font-size:10px;letter-spacing:.22em;font-weight:700;
@@ -714,7 +714,7 @@ dialog.bs-dialog::backdrop{
   .desktop-nav{display:none}
   .icon-button{display:inline-flex}
   .wordmark{font-size:21px;gap:6px}
-  .wordmark img{height:18px;max-width:118px}
+  .wordmark img,.wordmark .kaz-logo-svg{height:18px;max-width:118px}
   .header-actions{gap:12px}
   .header-link{font-size:9px}
   .mobile-menu{
@@ -1020,10 +1020,14 @@ dialog.bs-dialog{z-index:var(--z-dialog)}
 /* Footer newsletter, accordions & SVG wordmark */
 .footer-newsletter{margin-top:26px;max-width:420px}
 .footer-nl-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
-.footer-nl-form{display:flex;gap:8px;flex-wrap:wrap}
-.footer-nl-form input[type="email"]{flex:1;min-width:190px;height:48px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--footer-input-bg);color:var(--footer-ink);padding:0 14px;font-size:16px}
-.footer-nl-form input[type="email"]::placeholder{color:var(--muted)}
-.footer-nl-btn{background:var(--footer-ink);color:var(--footer-bg);border-color:var(--footer-ink);min-height:48px}
+.footer-nl-form{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.footer-nl-form input[type="email"],.footer-newsletter input[type="email"]{
+  flex:1;min-width:180px;height:48px;border:1px solid var(--border);border-radius:var(--radius-md);
+  background:var(--footer-input-bg);color:var(--footer-ink);padding:0 14px;font-size:16px;
+  -webkit-appearance:none;appearance:none;
+}
+.footer-nl-form input[type="email"]::placeholder,.footer-newsletter input[type="email"]::placeholder{color:var(--footer-link);opacity:1}
+.footer-nl-btn{background:var(--footer-ink);color:var(--footer-bg);border-color:var(--footer-ink);min-height:48px;flex:none}
 .footer-nl-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
 .footer-nl-msg{width:100%;font-size:12px;margin:8px 0 0}
 .footer-nl-msg.is-ok{color:#9be09b}
@@ -1034,7 +1038,7 @@ dialog.bs-dialog{z-index:var(--z-dialog)}
 .footer-acc-links a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--footer-link);transition:color .2s,transform .22s var(--ease)}
 .footer-acc-links a:hover{color:var(--footer-ink);transform:translateX(4px)}
 .footer-wordmark-wrap{margin:22px 0 30px}
-.footer-wordmark-svg,.footer-wordmark-img{display:block;width:100%;height:auto}
+.footer-wordmark-svg,.footer-wordmark-img{display:block;width:100%;height:auto;color:var(--footer-ink)}
 
 /* Smooth animations, parallax hero sheet & micro-interactions (reduced-motion safe) */
 .hero-parallax-stage{position:relative}
